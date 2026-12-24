@@ -1,0 +1,11 @@
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/tpmodding/everblu-water-meter-reader.git
+    commit_sha: AUSFUELLEN_NACH_LETZTEM_COMMIT
+short_description: Read your own Itron EverBlu Cyble water meter over 433 MHz.
+description: "@README.md"
+changelog: "@changelog.md"
+screenshots:
+  - screenshots/ss0.png
+  - screenshots/ss1.png

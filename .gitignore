@@ -1,0 +1,16 @@
+# Build-Artefakte (uFBT)
+dist/
+*.fap
+*.fap.*
+.ufbt/
+build/
+
+# Objektdateien / Test-Binaries
+*.o
+*.obj
+/t
+
+# Editor / OS
+.vscode/
+Thumbs.db
+.DS_Store

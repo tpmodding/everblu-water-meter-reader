@@ -1,0 +1,14 @@
+App(
+    appid="everblu_reader",
+    name="EverBlu Water Meter Reader",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="everblu_app",
+    requires=["gui", "storage"],
+    stack_size=4 * 1024,
+    sources=["*.c", "!test"],
+    fap_category="Sub-GHz",
+    fap_icon="everblu_10px.png",
+    fap_author="tpmodding",
+    fap_version="1.0",
+    fap_description="Liest den eigenen Itron EverBlu Cyble Enhanced Zaehler (RADIAN, 433.82 MHz)",
+)
