@@ -296,7 +296,7 @@ RadioResult radio_read_meter(
     RadioReading* out) {
     memset(out, 0, sizeof(*out));
     if(frequency < EVERBLU_FREQ_MIN || frequency > EVERBLU_FREQ_MAX ||
-       !furi_hal_subghz_is_tx_allowed(frequency))
+       !furi_hal_region_is_frequency_allowed(frequency))
         return RadioTxForbidden;
 
     uint8_t request[RADIAN_REQUEST_LEN];

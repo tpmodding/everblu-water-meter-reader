@@ -10,6 +10,6 @@ void furi_hal_subghz_reset(void);
 void furi_hal_subghz_sleep(void);
 void furi_hal_subghz_load_patable(const uint8_t* p);
 uint32_t furi_hal_subghz_set_frequency_and_path(uint32_t f);
-bool furi_hal_subghz_is_tx_allowed(uint32_t f);
+bool furi_hal_region_is_frequency_allowed(uint32_t f);
 void furi_hal_power_suppress_charge_enter(void);
 void furi_hal_power_suppress_charge_exit(void);

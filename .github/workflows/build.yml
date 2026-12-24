@@ -22,14 +22,24 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sdk: [release, dev]
+        include:
+          - sdk: release
+            channel: release
+            index: https://update.flipperzero.one/firmware/directory.json
+          - sdk: dev
+            channel: dev
+            index: https://update.flipperzero.one/firmware/directory.json
+          - sdk: momentum
+            channel: release
+            index: https://up.momentum-fw.dev/firmware/directory.json
     steps:
       - uses: actions/checkout@v4
       - name: Build with ufbt
         uses: flipperdevices/flipperzero-ufbt-action@v0.1
         id: build
         with:
-          sdk-channel: ${{ matrix.sdk }}
+          sdk-channel: ${{ matrix.channel }}
+          sdk-index-url: ${{ matrix.index }}
       - name: Upload FAP
         uses: actions/upload-artifact@v4
         with:
