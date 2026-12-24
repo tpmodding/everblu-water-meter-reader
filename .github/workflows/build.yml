@@ -16,6 +16,28 @@ jobs:
           gcc -Wall -Wextra -Itest/stubs radian.c radio.c test/test_main.c -o t
           ./t test/raw_frames.lst
 
+  catalog:
+    name: Validate catalog bundle
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: app
+      - uses: actions/checkout@v4
+        with:
+          repository: flipperdevices/flipper-application-catalog
+          path: catalog
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run bundle.py
+        working-directory: catalog
+        run: |
+          pip install -r tools/requirements.txt
+          mkdir -p applications/Sub-GHz/everblu_reader
+          sed "s/commit_sha: .*/commit_sha: ${GITHUB_SHA}/" ../app/manifest.yml > applications/Sub-GHz/everblu_reader/manifest.yml
+          python3 tools/bundle.py --nolint applications/Sub-GHz/everblu_reader/manifest.yml bundle.zip
+
   build:
     name: Build FAP (${{ matrix.sdk }})
     runs-on: ubuntu-latest

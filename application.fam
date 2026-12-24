@@ -10,5 +10,5 @@ App(
     fap_icon="everblu_10px.png",
     fap_author="tpmodding",
     fap_version="1.0",
-    fap_description="Liest den eigenen Itron EverBlu Cyble Enhanced Zaehler (RADIAN, 433.82 MHz)",
+    fap_description="Read your own Itron EverBlu Cyble Enhanced water meter (RADIAN, 433.82 MHz)",
 )

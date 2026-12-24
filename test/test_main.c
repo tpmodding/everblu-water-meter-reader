@@ -151,6 +151,7 @@ void furi_hal_subghz_load_patable(const uint8_t* p) { CHECK(p[0] == 0xC0); }
 uint32_t furi_hal_subghz_set_frequency_and_path(uint32_t f) { return tuned = f; }
 static bool tx_ok = true;
 bool furi_hal_region_is_frequency_allowed(uint32_t f) { (void)f; return tx_ok; }
+bool furi_hal_subghz_is_frequency_valid(uint32_t f) { (void)f; return true; }
 void furi_hal_power_suppress_charge_enter(void) {}
 void furi_hal_power_suppress_charge_exit(void) {}
 
