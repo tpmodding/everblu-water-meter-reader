@@ -25,6 +25,10 @@ static Lang g_lang;
 #define SCAN_STEP     10000
 #define SCAN_ATTEMPTS 11
 
+#ifndef FAP_VERSION
+#define FAP_VERSION "1.0"
+#endif
+
 typedef enum {
     ViewMenu, /* Hauptmenue, Zaehlerliste und Zaehlermenue */
     ViewForm,
@@ -47,6 +51,7 @@ typedef enum {
     ScreenDetails,
     ScreenHistory,
     ScreenMessage,
+    ScreenAbout,
 } Screen;
 
 typedef enum {
@@ -55,6 +60,7 @@ typedef enum {
     EvScan,
     EvHistory,
     EvLang,
+    EvAbout,
     EvMeterSelect,
     EvMeterEdit,
     EvMeterDelete,
@@ -187,6 +193,7 @@ static void show_main(App* app) {
     submenu_add_item(app->submenu, L("Frequenzscan", "Frequency scan"), EvScan, menu_callback, app);
     submenu_add_item(app->submenu, L("Verlauf", "History"), EvHistory, menu_callback, app);
     submenu_add_item(app->submenu, L("Sprache: Deutsch", "Language: English"), EvLang, menu_callback, app);
+    submenu_add_item(app->submenu, "About", EvAbout, menu_callback, app);
     go(app, ScreenMain, ViewMenu);
 }
 
@@ -580,6 +587,43 @@ static void show_details(App* app) {
     show_text(app, ScreenDetails);
 }
 
+static void show_about(App* app) {
+    furi_string_printf(
+        app->text,
+        L("Version: %s\n"
+          "Entwickelt von: tpmodding\n"
+          "Github: github.com/tpmodding/everblu-water-meter-reader\n\n"
+          "\e#Beschreibung\n"
+          "Liest den eigenen Itron EverBlu Cyble Enhanced Wasserzaehler "
+          "(RADIAN, 433,82 MHz) mit dem internen CC1101: Zaehlerstand, "
+          "Batterie, Funkzeit und 12-Monats-Verlauf.\n\n"
+          "Nur fuer eigene Zaehler verwenden.",
+          "Version: %s\n"
+          "Developed by: tpmodding\n"
+          "Github: github.com/tpmodding/everblu-water-meter-reader\n\n"
+          "\e#Description\n"
+          "Reads your own Itron EverBlu Cyble Enhanced water meter "
+          "(RADIAN, 433.82 MHz) with the internal CC1101: volume, "
+          "battery, radio hours and 12-month history.\n\n"
+          "Only use with your own meter."),
+        FAP_VERSION);
+    widget_reset(app->widget);
+    widget_add_text_box_element(
+        app->widget,
+        0,
+        0,
+        128,
+        14,
+        AlignCenter,
+        AlignBottom,
+        "\e#\e!                                                      \e!\n",
+        false);
+    widget_add_text_box_element(
+        app->widget, 0, 2, 128, 14, AlignCenter, AlignBottom, "\e#\e!       EverBlu Reader        \e!\n", false);
+    widget_add_text_scroll_element(app->widget, 0, 16, 128, 50, furi_string_get_cstr(app->text));
+    go(app, ScreenAbout, ViewWidget);
+}
+
 /* ---------- Ereignisse ---------- */
 
 static void show_screen(App* app, Screen screen) {
@@ -635,6 +679,9 @@ static bool custom_event(void* context, uint32_t event) {
         g_lang = g_lang == LangEn ? LangDe : LangEn;
         meter_set_lang(app->storage, g_lang);
         show_main(app);
+        break;
+    case EvAbout:
+        show_about(app);
         break;
     case EvHistory:
         if(app->has_meter)
